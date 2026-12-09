@@ -151,7 +151,7 @@ parameters:
 - `version` — Report version string (default: "1.0")
 - `timeout` — Maximum query execution time in seconds (optional)
 - `cache_ttl_minutes` — Cache time-to-live in minutes for this specific report (optional)
-- `format` — Output format (optional). Supported: `weasyprint`, `docxtpl`, `pdf-protocol`, `xlsx`, `xlsx-work`
+- `format` — Output format (optional). Supported: `weasyprint`, `weasyprint-category`, `docxtpl`, `pdf-protocol`, `xlsx`, `xlsx-work`
 - `preview` — Enable preview in UI (optional, default: false)
 - `access_query` — SQL file checked before render/preview (optional). Must return one row with one column: a non-empty array of plant ids; otherwise access is denied. Inspection reports use `access_check.sql`: it returns `plant_ids` only if the inspector has `inspector_plant_access` to every plant with the selected `plant_name`; main queries then filter with `plant_id = ANY(:plant_ids)`
 - `parameters` — List of parameter definitions (optional)
@@ -198,6 +198,15 @@ parameters:
 - Description: Протокол теплового контроля контактов и контактных соединений с применением термоиндикаторов
 - Parameters: `plant_name`, `period_start`, `period_end`, `protocol_number`, `include_developing`, `debug`, `thermal_device_*`
 - Queries: `data.sql`, `plant_list.sql`, `inspection_dates.sql`, `inspection_summary.sql`
+
+### inspection-rep-new
+**Протокол теплового контроля (NEW)**
+- Format: `weasyprint-category` — as `weasyprint`, but defect categories are calculated in Python (l-report2 `render/services/defect_category`), not in SQL
+- Preview: enabled
+- Description: Протокол теплового контроля по новой методике категорий дефектов (Щит 0,4 кВ, РУ 6-35 кВ, электродвигатели)
+- Parameters: `plant_name`, `period_start`, `period_end`, `protocol_number`, `include_developing`, `debug`, `thermal_device_*`
+- Queries: `data.sql` (raw fields only), `history.sql` (unit measurements for the 3-month growth rule), `plant_list.sql`, `inspection_dates.sql`, `inspection_summary.sql`
+- Requires l-report2 with the `weasyprint-category` renderer
 
 ### inspection-rep-docx
 **Протокол теплового контроля (DOCX)**
