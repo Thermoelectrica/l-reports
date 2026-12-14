@@ -53,6 +53,11 @@ FROM
         AND d.is_deleted IS FALSE
     INNER JOIN lesiv.equipment_detailed_view AS edv
         ON i.equipment_id = edv.id
+        AND edv.is_deleted IS FALSE  -- вью отдаёт и удалённое оборудование (с equipment_path)
+    -- Удаление энергообъекта не каскадируется на его оборудование, а вью не отдаёт f.is_deleted
+    INNER JOIN lesiv.facility AS f
+        ON f.id = edv.facility_id
+        AND f.is_deleted IS FALSE
     INNER JOIN lesiv.defect_type AS dt
         ON s.defect_type_id = dt.id
     LEFT OUTER JOIN lesiv.sticker_type AS st
